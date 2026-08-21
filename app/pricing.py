@@ -7,8 +7,21 @@ BULK_THRESHOLD = 10
 
 def calculate_discount(customer, order):
     """Return the discount fraction to apply to an order."""
-    if not customer.is_active:
-        return 0.0
-    if order.item_count >= BULK_THRESHOLD:
-        return LOYALTY_RATE
-    return STANDARD_RATE
+    discount = 0.0
+    if customer is not None:
+        if customer.is_active:
+            if order is not None:
+                if order.item_count >= BULK_THRESHOLD:
+                    if order.total >= 0:
+                        discount = LOYALTY_RATE
+                    else:
+                        discount = STANDARD_RATE
+                else:
+                    discount = STANDARD_RATE
+            else:
+                discount = 0.0
+        else:
+            discount = 0.0
+    else:
+        discount = 0.0
+    return discount
